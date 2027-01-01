@@ -35,7 +35,7 @@ jobs:
           # unchanged repository (issue #74). v3.0.1 carries the current key.
           # .standards-version records the same tag, and the freshness step
           # refuses a drift between the two.
-          ref: v3.0.1
+          ref: v4.0.0
           ssh-key: ${{ secrets.STANDARDS_DEPLOY_KEY }}
           path: .standards
           persist-credentials: false
@@ -48,7 +48,7 @@ jobs:
       - name: Check the recorded pin and standards freshness
         run: |
           set -euo pipefail
-          test "$(cat .standards-version)" = "v3.0.1"
+          test "$(cat .standards-version)" = "v4.0.0"
           python3 .standards/automation/check_staleness.py --standards-dir .standards
 
       - name: Check standards version pins
